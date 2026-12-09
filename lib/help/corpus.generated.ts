@@ -168,7 +168,13 @@ export const CORPUS: Passage[] = [
     "id": "erp:uk:guide-storage",
     "app": "erp",
     "lang": "uk",
-    "roles": [],
+    "roles": [
+      "admin",
+      "storekeeper",
+      "cutter",
+      "sewer",
+      "packer"
+    ],
     "title": "Сторінка «Тканини»",
     "text": "Тканини на складі: скільки рулонів і метрів лишилось і де вони лежать. Іконка в колонці «Розташування» показує стелаж і комірку кожного рулону. «Фільтр» – за категорією й наявністю; «Готова продукція» – товари зі складу. Нові рулони додає комірник через «Надходження».",
     "page": "/storage"
@@ -177,7 +183,13 @@ export const CORPUS: Passage[] = [
     "id": "erp:en:guide-storage",
     "app": "erp",
     "lang": "en",
-    "roles": [],
+    "roles": [
+      "admin",
+      "storekeeper",
+      "cutter",
+      "sewer",
+      "packer"
+    ],
     "title": "The Fabrics page",
     "text": "Fabrics in stock: how many rolls and metres are left and where they are. The icon in the \"Location\" column shows the rack and cell of each roll. \"Filter\" – by category and availability; \"Finished goods\" – stock items. New rolls are added by the storekeeper through \"Arrivals\".",
     "page": "/storage"
@@ -186,7 +198,13 @@ export const CORPUS: Passage[] = [
     "id": "erp:uk:guide-storage-product",
     "app": "erp",
     "lang": "uk",
-    "roles": [],
+    "roles": [
+      "admin",
+      "storekeeper",
+      "cutter",
+      "sewer",
+      "packer"
+    ],
     "title": "Сторінка «Готова продукція»",
     "text": "Готова продукція на складі: товари, їх кольори, розміри й залишки. «Показати варіанти» розгортає кольори й розміри кожного товару. «Фільтр» – за категорією й наявністю; «Тканини» – рулони тканин.",
     "page": "/storage-product"
@@ -195,7 +213,13 @@ export const CORPUS: Passage[] = [
     "id": "erp:en:guide-storage-product",
     "app": "erp",
     "lang": "en",
-    "roles": [],
+    "roles": [
+      "admin",
+      "storekeeper",
+      "cutter",
+      "sewer",
+      "packer"
+    ],
     "title": "The Finished goods page",
     "text": "Finished goods in stock: products, their colours, sizes and quantities. \"Show variants\" lists the colours and sizes of each product. \"Filter\" – by category and availability; \"Fabrics\" – fabric rolls.",
     "page": "/storage-product"
@@ -204,7 +228,10 @@ export const CORPUS: Passage[] = [
     "id": "erp:uk:guide-arrivalList",
     "app": "erp",
     "lang": "uk",
-    "roles": [],
+    "roles": [
+      "admin",
+      "storekeeper"
+    ],
     "title": "Сторінка «Надходження»",
     "text": "Надходження: накладні на тканини й готову продукцію від постачальників. «+Тканини» або «+Готова продукція» – нова накладна; після збереження товар з’являється на складі. Збережену накладну можна переглянути або відредагувати.",
     "page": "/arrivalList"
@@ -213,7 +240,10 @@ export const CORPUS: Passage[] = [
     "id": "erp:en:guide-arrivalList",
     "app": "erp",
     "lang": "en",
-    "roles": [],
+    "roles": [
+      "admin",
+      "storekeeper"
+    ],
     "title": "The Arrivals page",
     "text": "Arrivals: delivery notes for fabrics and finished goods from vendors. \"+Fabrics\" or \"+Finished goods\" – a new delivery note; once saved, the goods appear in stock. A saved delivery note can be viewed or edited.",
     "page": "/arrivalList"
@@ -222,7 +252,10 @@ export const CORPUS: Passage[] = [
     "id": "erp:uk:guide-vendorManagement",
     "app": "erp",
     "lang": "uk",
-    "roles": [],
+    "roles": [
+      "admin",
+      "storekeeper"
+    ],
     "title": "Сторінка «Постачальники»",
     "text": "Постачальники тканин і товарів та їх контакти. «Додати +» – новий постачальник; його можна обрати в накладній і в платежі.",
     "page": "/vendorManagement"
@@ -231,7 +264,10 @@ export const CORPUS: Passage[] = [
     "id": "erp:en:guide-vendorManagement",
     "app": "erp",
     "lang": "en",
-    "roles": [],
+    "roles": [
+      "admin",
+      "storekeeper"
+    ],
     "title": "The Vendors page",
     "text": "Vendors of fabrics and goods, and their contacts. \"Add +\" – a new vendor; you can then pick them in a delivery note and in a payment.",
     "page": "/vendorManagement"
@@ -240,7 +276,12 @@ export const CORPUS: Passage[] = [
     "id": "erp:uk:guide-optionParts",
     "app": "erp",
     "lang": "uk",
-    "roles": [],
+    "roles": [
+      "admin",
+      "cutter",
+      "sewer",
+      "packer"
+    ],
     "title": "Сторінка «Шаблони постільної білизни»",
     "text": "Каталог, з якого складаються комплекти постільної білизни: комплекти, компоненти, їх типи, розміри й опції. Вкладки вгорі – різні частини каталогу; на кожній можна додати, змінити чи видалити запис. Ціни комплектів, компонентів і опцій задають на сторінці «Ціни» – калькулятор CRM рахує за ними одразу.",
     "page": "/optionParts"
@@ -249,7 +290,12 @@ export const CORPUS: Passage[] = [
     "id": "erp:en:guide-optionParts",
     "app": "erp",
     "lang": "en",
-    "roles": [],
+    "roles": [
+      "admin",
+      "cutter",
+      "sewer",
+      "packer"
+    ],
     "title": "The Bedding templates page",
     "text": "The catalog bedding sets are made from: sets, components, their types, sizes and options. The tabs at the top are the parts of the catalog; on each one you can add, edit or delete a record. Prices of sets, components and options are set on the \"Prices\" page – the CRM calculator uses them right away.",
     "page": "/optionParts"
@@ -258,7 +304,10 @@ export const CORPUS: Passage[] = [
     "id": "erp:uk:guide-newPrices",
     "app": "erp",
     "lang": "uk",
-    "roles": [],
+    "roles": [
+      "admin",
+      "accountant"
+    ],
     "title": "Сторінка «Ціни»",
     "text": "Собівартість і ціни комплектів, компонентів і опцій у кожному прайслисті. Змініть ціну в таблиці й збережіть рядок або всі зміни разом. «Показати маржу/націнку» – скільки заробляє кожна позиція. Ціни спільні з CRM: змініть ціну комплекту тут – калькулятор CRM порахує нову для замовлень з джерел цього прайслиста. Уже додані в замовлення товари зберігають свою ціну.",
     "page": "/newPrices"
@@ -267,7 +316,10 @@ export const CORPUS: Passage[] = [
     "id": "erp:en:guide-newPrices",
     "app": "erp",
     "lang": "en",
-    "roles": [],
+    "roles": [
+      "admin",
+      "accountant"
+    ],
     "title": "The Prices page",
     "text": "Costs and prices of sets, components and options in each price list. Change a price in the table and save the row, or all changes at once. \"Show margin / markup\" – how much each item earns. Prices are shared with the CRM: change a set price here and the CRM calculator charges the new one for orders from this price list's sources. Items already in an order keep their price.",
     "page": "/newPrices"
@@ -276,7 +328,10 @@ export const CORPUS: Passage[] = [
     "id": "erp:uk:guide-pricelist",
     "app": "erp",
     "lang": "uk",
-    "roles": [],
+    "roles": [
+      "admin",
+      "accountant"
+    ],
     "title": "Сторінка «Прайслісти»",
     "text": "Прайслисти: окремі набори цін для різних джерел замовлень. «Додати прайслист» – новий список; ціни в ньому задають на сторінці «Ціни». Колонка «Джерела» показує, які джерела замовлень беруть ціни з цього списку. Прайслисти спільні з CRM: замовлення джерела з неактивним списком CRM рахує за стандартним.",
     "page": "/pricelist"
@@ -285,7 +340,10 @@ export const CORPUS: Passage[] = [
     "id": "erp:en:guide-pricelist",
     "app": "erp",
     "lang": "en",
-    "roles": [],
+    "roles": [
+      "admin",
+      "accountant"
+    ],
     "title": "The Price lists page",
     "text": "Price lists: separate sets of prices for different order sources. \"Add a price list\" – a new list; its prices are set on the \"Prices\" page. The \"Sources\" column shows which order sources take their prices from this list. Price lists are shared with the CRM: orders from a source whose list is inactive are priced from the standard list.",
     "page": "/pricelist"
@@ -294,7 +352,10 @@ export const CORPUS: Passage[] = [
     "id": "erp:uk:guide-sources",
     "app": "erp",
     "lang": "uk",
-    "roles": [],
+    "roles": [
+      "admin",
+      "accountant"
+    ],
     "title": "Сторінка «Джерела»",
     "text": "Джерела замовлень (сайт, Instagram…) і прайслист кожного. Джерела спільні з CRM: нове, перейменоване чи видалене джерело одразу видно там. Прайслист джерела визначає ціни товарів у замовленнях CRM з цього джерела.",
     "page": "/sources"
@@ -303,7 +364,10 @@ export const CORPUS: Passage[] = [
     "id": "erp:en:guide-sources",
     "app": "erp",
     "lang": "en",
-    "roles": [],
+    "roles": [
+      "admin",
+      "accountant"
+    ],
     "title": "The Sources page",
     "text": "Order sources (website, Instagram…) and the price list of each. Sources are shared with the CRM: a new, renamed or deleted source shows there right away. A source's price list sets the product prices in CRM orders from that source.",
     "page": "/sources"
@@ -312,7 +376,10 @@ export const CORPUS: Passage[] = [
     "id": "erp:uk:guide-payment-for-orders",
     "app": "erp",
     "lang": "uk",
-    "roles": [],
+    "roles": [
+      "admin",
+      "accountant"
+    ],
     "title": "Сторінка «Оплата замовлень»",
     "text": "Банківська виписка: платежі клієнтів, які треба прив’язати до рахунків CRM. «Фільтр» → «Лише не прив'язані» – що лишилось розібрати. Розгорніть платіж і натисніть «Прив'язати замовлення вручну» – ERP запропонує схожі рахунки за ім’ям, сумою й датою. Прив’язаний рахунок стає оплаченим; коли оплачено всі рахунки замовлення, воно стає оплаченим і в CRM.",
     "page": "/payment-for-orders"
@@ -321,7 +388,10 @@ export const CORPUS: Passage[] = [
     "id": "erp:en:guide-payment-for-orders",
     "app": "erp",
     "lang": "en",
-    "roles": [],
+    "roles": [
+      "admin",
+      "accountant"
+    ],
     "title": "The Order payments page",
     "text": "Bank statement: customer payments to be linked to CRM bills. \"Filter\" → \"Unlinked only\" – what is left to sort out. Expand a payment and click \"Link an order manually\" – the ERP suggests bills that match by name, amount and date. A linked bill becomes paid; once all of an order's bills are paid, the order becomes paid in the CRM too.",
     "page": "/payment-for-orders"
@@ -330,7 +400,10 @@ export const CORPUS: Passage[] = [
     "id": "erp:uk:guide-payment-for-vendors",
     "app": "erp",
     "lang": "uk",
-    "roles": [],
+    "roles": [
+      "admin",
+      "accountant"
+    ],
     "title": "Сторінка «Взаєморозрахунок з постачальниками»",
     "text": "Платежі постачальникам: кому, скільки й з якої каси сплачено. «Додати +» – новий платіж постачальнику. «Баланс» – скільки ще винні кожному постачальнику.",
     "page": "/payment-for-vendors"
@@ -339,7 +412,10 @@ export const CORPUS: Passage[] = [
     "id": "erp:en:guide-payment-for-vendors",
     "app": "erp",
     "lang": "en",
-    "roles": [],
+    "roles": [
+      "admin",
+      "accountant"
+    ],
     "title": "The Vendor settlements page",
     "text": "Payments to vendors: who was paid, how much and from which cash desk. \"Add +\" – a new payment to a vendor. \"Balance\" – how much is still owed to each vendor.",
     "page": "/payment-for-vendors"
@@ -348,7 +424,10 @@ export const CORPUS: Passage[] = [
     "id": "erp:uk:guide-vendorList",
     "app": "erp",
     "lang": "uk",
-    "roles": [],
+    "roles": [
+      "admin",
+      "accountant"
+    ],
     "title": "Сторінка «Баланс»",
     "text": "Баланс розрахунків: скільки винні кожному постачальнику. «Фільтр» – лише з боргом або без боргу.",
     "page": "/vendorList"
@@ -357,7 +436,10 @@ export const CORPUS: Passage[] = [
     "id": "erp:en:guide-vendorList",
     "app": "erp",
     "lang": "en",
-    "roles": [],
+    "roles": [
+      "admin",
+      "accountant"
+    ],
     "title": "The Balance page",
     "text": "Balance: how much is owed to each vendor. \"Filter\" – only with a debt, or only without.",
     "page": "/vendorList"
@@ -366,7 +448,10 @@ export const CORPUS: Passage[] = [
     "id": "erp:uk:guide-payment-for-crm",
     "app": "erp",
     "lang": "uk",
-    "roles": [],
+    "roles": [
+      "admin",
+      "accountant"
+    ],
     "title": "Сторінка «CRM платежі»",
     "text": "Рахунки замовлень CRM: оплати, які бухгалтер підтверджує чи відхиляє. «Фільтр» → «На розгляді» – клієнт надіслав квитанцію, і вона чекає на рішення. «Підтвердити платіж» – рахунок стає оплаченим, а коли оплачено все, замовлення стає оплаченим і в CRM. Відхилений рахунок менеджер побачить у CRM як неоплачений.",
     "page": "/payment-for-crm"
@@ -375,7 +460,10 @@ export const CORPUS: Passage[] = [
     "id": "erp:en:guide-payment-for-crm",
     "app": "erp",
     "lang": "en",
-    "roles": [],
+    "roles": [
+      "admin",
+      "accountant"
+    ],
     "title": "The CRM payments page",
     "text": "CRM order bills: payments the accountant approves or declines. \"Filter\" → \"Under review\" – the customer sent a receipt and it waits for a decision. \"Approve payment\" – the bill becomes paid, and once everything is paid, the order becomes paid in the CRM too. The manager sees a declined bill in the CRM as unpaid.",
     "page": "/payment-for-crm"
@@ -1103,5 +1191,441 @@ export const CORPUS: Passage[] = [
     "title": "How the CRM is linked to the ERP",
     "text": "\"Go to ERP\" in the menu opens the ERP – it has its own login. From the ERP the CRM gets prices, price lists and order sources, production stages and payment confirmations; CRM bills and orders show up in the ERP at once.",
     "page": "main"
+  },
+  {
+    "id": "erp:uk:roles",
+    "app": "erp",
+    "lang": "uk",
+    "roles": [],
+    "title": "Ролі в ERP і що кожна бачить",
+    "text": "Адміністратор бачить усе. Бухгалтер – ціноутворення («Ціни», «Прайслісти», «Джерела») і бухгалтерію («Оплата замовлень», «Взаєморозрахунок з постачальниками», «CRM платежі»). Комірник – складський облік («Товари», «Надходження», «Постачальники»). Закрійник, швачка й пакувальник – виробництво («Замовлення», шаблони) і товари на складі. Відкривати виробничі замовлення й завершувати етапи можуть лише закрійник, швачка й пакувальник.",
+    "page": null
+  },
+  {
+    "id": "erp:uk:production-flow",
+    "app": "erp",
+    "lang": "uk",
+    "roles": [
+      "admin",
+      "cutter",
+      "sewer",
+      "packer"
+    ],
+    "title": "Як іде виробниче замовлення",
+    "text": "Виробниче замовлення – комплект або товар зі складу для замовлення CRM. Етапи: «Очікує крійки» → «На крійці» → «Очікує пошиття» → «На пошитті» → «Очікує пакування» → «На пакуванні» → «Готово до відправки». Закрійник кроїть і передає швачці, швачка шиє й передає пакувальнику, пакувальник пакує, і замовлення стає готовим до відправки. Товар зі складу тільки пакують. Кожен крок видно в «Історія замовлення».",
+    "page": "/orders"
+  },
+  {
+    "id": "erp:uk:production-tabs",
+    "app": "erp",
+    "lang": "uk",
+    "roles": [
+      "cutter",
+      "sewer",
+      "packer"
+    ],
+    "title": "Вкладки сторінки «Замовлення» у виробництві",
+    "text": "«Мої активні замовлення» – призначені вам, на вашому етапі. «Всі доступні замовлення» – уся черга вашого етапу. Відкрити можна лише своє замовлення: «Можна відкривати лише свої замовлення». У пакувальника перемикач «Комплекти» / «Товари зі складу» показує два види замовлень.",
+    "page": "/orders"
+  },
+  {
+    "id": "erp:uk:cutting",
+    "app": "erp",
+    "lang": "uk",
+    "roles": [
+      "cutter"
+    ],
+    "title": "Як завершити крійку",
+    "text": "Відкрийте своє замовлення «На крійці». Натисніть «Вибір тканини», знайдіть тканину за кодом, оберіть рулон і вкажіть довжину, на яку його покроїти, – «Покроїти». Потім «Внести виконану роботу» і «Завершити роботу» – замовлення перейде до швачки («Очікує пошиття»). Поки тканину не покроєно, ERP підкаже: «Спочатку покроїть тканину: натисніть «Вибір тканини» та внесіть довжину крою».",
+    "page": "/order"
+  },
+  {
+    "id": "erp:uk:sewing",
+    "app": "erp",
+    "lang": "uk",
+    "roles": [
+      "sewer"
+    ],
+    "title": "Як завершити пошиття",
+    "text": "Відкрийте своє замовлення «На пошитті», позначте пошиті компоненти комплекту, натисніть «Внести виконану роботу», потім «Завершити роботу» – замовлення перейде до пакувальника («Очікує пакування»).",
+    "page": "/order"
+  },
+  {
+    "id": "erp:uk:packing",
+    "app": "erp",
+    "lang": "uk",
+    "roles": [
+      "packer"
+    ],
+    "title": "Як завершити пакування",
+    "text": "Відкрийте своє замовлення «На пакуванні». Для товару зі складу спершу оберіть його розташування у «Вибір товару». Позначте товар спакованим, натисніть «Внести виконану роботу», потім «Завершити роботу» – замовлення стане «Готово до відправки». Без цих кроків ERP пише «Роботу ще не можна завершити».",
+    "page": "/order"
+  },
+  {
+    "id": "erp:uk:production-crm",
+    "app": "erp",
+    "lang": "uk",
+    "roles": [
+      "admin",
+      "cutter",
+      "sewer",
+      "packer"
+    ],
+    "title": "Що виробництво змінює в CRM",
+    "text": "Кожне виробниче замовлення належить замовленню CRM. Менеджер бачить у CRM етап кожного комплекту («На крійці», «На пошитті», «На пакуванні»…), а замовлення – «У виробництві». Коли всі товари замовлення готові, у CRM воно стає «Готово до відправки». Замовлення CRM у виробництві не можна видалити, а комплект у виробництві – змінити.",
+    "page": "/orders"
+  },
+  {
+    "id": "erp:uk:stock",
+    "app": "erp",
+    "lang": "uk",
+    "roles": [
+      "admin",
+      "storekeeper",
+      "cutter",
+      "sewer",
+      "packer"
+    ],
+    "title": "Склад: тканини і готова продукція",
+    "text": "«Тканини» показують для кожної тканини нові рулони, їх метри й залишок на відкритих рулонах; іконка в колонці «Розташування» показує склад, стелаж і комірку кожного рулону. «Готова продукція» – товари (подушки, ковдри, наматрацники) за кольором і розміром, з кількістю й розташуванням. Нові рулони й товари з’являються після надходження; рулони витрачаються, коли закрійник кроїть.",
+    "page": "/storage"
+  },
+  {
+    "id": "erp:uk:arrivals",
+    "app": "erp",
+    "lang": "uk",
+    "roles": [
+      "admin",
+      "storekeeper"
+    ],
+    "title": "Надходження тканин і продукції",
+    "text": "На сторінці «Надходження» «+Тканини» або «+Готова продукція» створює накладну: постачальник, дата, номер документа, курс, рядки з тканинами (кількість рулонів, довжина, ціна, склад, стелаж, комірка) або товарами (колір, розмір, кількість, ціна). «Перевірка суми» порівнює суму рядків із сумою накладної. Після збереження рулони й товари з’являються на складі. Збережену накладну можна переглянути або відредагувати; збереження без змін ERP не прийме.",
+    "page": "/arrivalList"
+  },
+  {
+    "id": "erp:uk:new-item",
+    "app": "erp",
+    "lang": "uk",
+    "roles": [
+      "admin",
+      "storekeeper"
+    ],
+    "title": "Нова тканина чи новий товар",
+    "text": "Якщо тканини чи товару ще немає в довіднику, їх створюють («Створення нового товару / нової тканини») – з типом, фото й описом – а потім додають у накладну надходження.",
+    "page": "/storage"
+  },
+  {
+    "id": "erp:uk:vendors",
+    "app": "erp",
+    "lang": "uk",
+    "roles": [
+      "admin",
+      "storekeeper",
+      "accountant"
+    ],
+    "title": "Постачальники",
+    "text": "«Постачальники» – список постачальників тканин і товарів з контактами; «Додати +» створює нового, його можна обрати в накладній і в платежі. Скільки винні кожному постачальнику (у гривнях і доларах), показує «Баланс»: це сума його платежів на сторінці «Взаєморозрахунок з постачальниками», які ще «Не оплачено» або «Очікує оплати».",
+    "page": "/vendorManagement"
+  },
+  {
+    "id": "erp:uk:vendor-payments",
+    "app": "erp",
+    "lang": "uk",
+    "roles": [
+      "admin",
+      "accountant"
+    ],
+    "title": "Платежі постачальникам",
+    "text": "«Взаєморозрахунок з постачальниками» – платежі постачальникам: кому, скільки, з якої каси і за яким курсом, зі статусом «Оплачено», «Не оплачено» або «Очікує оплати». «Додати +» – новий платіж. Неоплачені платежі – це борг на сторінці «Баланс»; коли платіж оплачено, борг зменшується. «Фільтр» на «Баланс» показує лише постачальників з боргом або без.",
+    "page": "/payment-for-vendors"
+  },
+  {
+    "id": "erp:uk:crm-payments",
+    "app": "erp",
+    "lang": "uk",
+    "roles": [
+      "admin",
+      "accountant"
+    ],
+    "title": "CRM платежі: підтвердження квитанцій",
+    "text": "«CRM платежі» – рахунки замовлень CRM. Коли клієнт надіслав квитанцію про переказ, рахунок має статус чека «На розгляді». Бухгалтер відкриває чек і натискає «Підтвердити платіж» – рахунок стає оплаченим, а коли оплачено всі рахунки замовлення, воно стає «Оплачено» і в CRM. «Відхилити» – рахунок стає неоплаченим, менеджер бачить це в CRM, а клієнт може надіслати квитанцію знову. Після підтвердження чи відхилення рахунок повторно не обробляють.",
+    "page": "/payment-for-crm"
+  },
+  {
+    "id": "erp:uk:bank-linking",
+    "app": "erp",
+    "lang": "uk",
+    "roles": [
+      "admin",
+      "accountant"
+    ],
+    "title": "Оплата замовлень: банківська виписка і прив’язка",
+    "text": "«Оплата замовлень» – платежі з банківської виписки Приватбанку. «Фільтр» → «Лише не прив'язані» показує, що лишилось розібрати. Розгорніть платіж і натисніть «Прив'язати замовлення вручну»: ERP запропонує схожі рахунки CRM за ім’ям платника, сумою й датою (з відсотком збігу). Прив’язаний рахунок стає оплаченим; коли оплачено всі рахунки замовлення і вони покривають суму, замовлення стає оплаченим і в CRM.",
+    "page": "/payment-for-orders"
+  },
+  {
+    "id": "erp:uk:prices",
+    "app": "erp",
+    "lang": "uk",
+    "roles": [
+      "admin",
+      "accountant"
+    ],
+    "title": "Ціни і собівартість",
+    "text": "«Ціни» – ціни продажу комплектів, компонентів, опцій і товарів у кожному прайслисті та їх собівартість (сировина, робота, пакування). Ціну змінюють у таблиці й зберігають рядок або всі зміни разом; «Показати маржу/націнку» показує, скільки заробляє кожна позиція. Ціни спільні з CRM: нова ціна комплекту одразу діє в калькуляторі CRM для джерел цього прайслиста; товари, вже додані в замовлення, зберігають свою ціну.",
+    "page": "/newPrices"
+  },
+  {
+    "id": "erp:uk:pricelists",
+    "app": "erp",
+    "lang": "uk",
+    "roles": [
+      "admin",
+      "accountant"
+    ],
+    "title": "Прайслисти і джерела замовлень",
+    "text": "Прайслист – окремий набір цін для джерел замовлень (сайт, Instagram, маркетплейси…). Один список – основний («Стандартний список»): якщо в прайслисті джерела немає ціни або список неактивний, CRM рахує за основним. На сторінці «Джерела» кожному джерелу задають прайслист; джерела спільні з CRM – нове, перейменоване чи видалене джерело одразу видно там. Видаляючи джерело, ERP попереджає, скільки замовлень CRM його мають; ці замовлення зберігають своє джерело.",
+    "page": "/pricelist"
+  },
+  {
+    "id": "erp:uk:templates",
+    "app": "erp",
+    "lang": "uk",
+    "roles": [
+      "admin",
+      "cutter",
+      "sewer",
+      "packer"
+    ],
+    "title": "Шаблони постільної білизни",
+    "text": "«Шаблони постільної білизни» – каталог, з якого складаються комплекти: комплекти, компоненти, типи компонентів, розміри комплектів, опції комплектів і компонентів. Вкладки вгорі – різні частини каталогу; на кожній можна додати, змінити чи видалити запис. Ціни шаблонів задають на сторінці «Ціни».",
+    "page": "/optionParts"
+  },
+  {
+    "id": "erp:uk:crm-link",
+    "app": "erp",
+    "lang": "uk",
+    "roles": [],
+    "title": "Зв’язок ERP з CRM",
+    "text": "ERP і CRM спільно ведуть замовлення: «Перейти в CRM» у меню відкриває CRM (там окремий вхід). Рахунки й замовлення CRM одразу видно в ERP; підтвердження оплат, етапи виробництва, ціни, прайслисти й джерела з ERP одразу видно в CRM.",
+    "page": null
+  },
+  {
+    "id": "erp:en:roles",
+    "app": "erp",
+    "lang": "en",
+    "roles": [],
+    "title": "Roles in the ERP and what each sees",
+    "text": "The administrator sees everything. The accountant sees Pricing (\"Prices\", \"Price lists\", \"Sources\") and Accounting (\"Order payments\", \"Vendor settlements\", \"CRM payments\"). The storekeeper sees Warehouse (\"Stock\", \"Arrivals\", \"Vendors\"). The cutter, the seamstress and the packer see Production (\"Orders\", templates) and stock. Only the cutter, the seamstress and the packer can open production orders and finish stages.",
+    "page": null
+  },
+  {
+    "id": "erp:en:production-flow",
+    "app": "erp",
+    "lang": "en",
+    "roles": [
+      "admin",
+      "cutter",
+      "sewer",
+      "packer"
+    ],
+    "title": "How a production order goes",
+    "text": "A production order is a bedding set or a stock item for a CRM order. Stages: \"Awaiting cutting\" → \"Cutting\" → \"Awaiting sewing\" → \"Sewing\" → \"Awaiting packaging\" → \"Packaging\" → \"Ready to ship\". The cutter cuts and hands it to the seamstress, the seamstress sews and hands it to the packer, the packer packs, and the order becomes ready to ship. A stock item is only packed. Every step shows in the \"Order history\".",
+    "page": "/orders"
+  },
+  {
+    "id": "erp:en:production-tabs",
+    "app": "erp",
+    "lang": "en",
+    "roles": [
+      "cutter",
+      "sewer",
+      "packer"
+    ],
+    "title": "The tabs of the production Orders page",
+    "text": "\"My active orders\" – the ones assigned to you, at your stage. \"All available orders\" – the whole queue of your stage. You can open only your own order: \"You can only open your own orders\". The packer's switch \"Bedding sets\" / \"Stock items\" shows the two kinds of orders.",
+    "page": "/orders"
+  },
+  {
+    "id": "erp:en:cutting",
+    "app": "erp",
+    "lang": "en",
+    "roles": [
+      "cutter"
+    ],
+    "title": "How to finish cutting",
+    "text": "Open your order in \"Cutting\". Click \"Choose fabric\", find the fabric by its code, choose a roll and enter the length to cut it to – \"Cut\". Then \"Record the work done\" and \"Finish work\" – the order goes to the seamstress (\"Awaiting sewing\"). Until the fabric is cut, the ERP says: \"Cut the fabric first: click \"Choose fabric\" and enter the cut length.\"",
+    "page": "/order"
+  },
+  {
+    "id": "erp:en:sewing",
+    "app": "erp",
+    "lang": "en",
+    "roles": [
+      "sewer"
+    ],
+    "title": "How to finish sewing",
+    "text": "Open your order in \"Sewing\", tick the sewn components of the set, click \"Record the work done\", then \"Finish work\" – the order goes to the packer (\"Awaiting packaging\").",
+    "page": "/order"
+  },
+  {
+    "id": "erp:en:packing",
+    "app": "erp",
+    "lang": "en",
+    "roles": [
+      "packer"
+    ],
+    "title": "How to finish packaging",
+    "text": "Open your order in \"Packaging\". For a stock item, first choose where it lies with \"Choose item\". Mark the item as packed, click \"Record the work done\", then \"Finish work\" – the order becomes \"Ready to ship\". Without these steps the ERP says \"The work can't be finished yet\".",
+    "page": "/order"
+  },
+  {
+    "id": "erp:en:production-crm",
+    "app": "erp",
+    "lang": "en",
+    "roles": [
+      "admin",
+      "cutter",
+      "sewer",
+      "packer"
+    ],
+    "title": "What production changes in the CRM",
+    "text": "Every production order belongs to a CRM order. The manager sees each set's stage in the CRM (\"Cutting\", \"Sewing\", \"Packaging\"…), and the order is \"In production\". When all its items are ready, the CRM order becomes \"Ready to ship\". A CRM order in production can't be deleted, and a set in production can't be changed.",
+    "page": "/orders"
+  },
+  {
+    "id": "erp:en:stock",
+    "app": "erp",
+    "lang": "en",
+    "roles": [
+      "admin",
+      "storekeeper",
+      "cutter",
+      "sewer",
+      "packer"
+    ],
+    "title": "Stock: fabrics and finished goods",
+    "text": "\"Fabrics\" shows, for each fabric, the new rolls, their metres and what is left on opened rolls; the icon in the \"Location\" column shows the warehouse, rack and cell of each roll. \"Finished goods\" lists products (pillows, blankets, mattress protectors) by colour and size, with quantity and location. New rolls and products appear after an arrival; rolls are used up when the cutter cuts.",
+    "page": "/storage"
+  },
+  {
+    "id": "erp:en:arrivals",
+    "app": "erp",
+    "lang": "en",
+    "roles": [
+      "admin",
+      "storekeeper"
+    ],
+    "title": "Fabric and product arrivals",
+    "text": "On the \"Arrivals\" page \"+Fabrics\" or \"+Finished goods\" creates an invoice: vendor, date, document number, exchange rate, rows of fabrics (number of rolls, length, price, warehouse, rack, cell) or products (colour, size, quantity, price). \"Sum check\" compares the rows with the invoice total. After saving, the rolls and products appear in stock. A saved invoice can be viewed or edited; the ERP won't save an edit with no changes.",
+    "page": "/arrivalList"
+  },
+  {
+    "id": "erp:en:new-item",
+    "app": "erp",
+    "lang": "en",
+    "roles": [
+      "admin",
+      "storekeeper"
+    ],
+    "title": "A new fabric or a new product",
+    "text": "If a fabric or product isn't in the catalogue yet, it is created first (\"New fabric\" / \"New product\") – with type, photo and description – and then added to an arrival invoice.",
+    "page": "/storage"
+  },
+  {
+    "id": "erp:en:vendors",
+    "app": "erp",
+    "lang": "en",
+    "roles": [
+      "admin",
+      "storekeeper",
+      "accountant"
+    ],
+    "title": "Vendors",
+    "text": "\"Vendors\" lists the fabric and product vendors with their contacts; \"Add +\" creates a new one, who can then be chosen in an invoice and in a payment. How much is owed to each vendor (in UAH and USD) is shown by \"Balance\": the sum of that vendor's payments on the \"Vendor settlements\" page that are still \"Not paid\" or \"Awaiting payment\".",
+    "page": "/vendorManagement"
+  },
+  {
+    "id": "erp:en:vendor-payments",
+    "app": "erp",
+    "lang": "en",
+    "roles": [
+      "admin",
+      "accountant"
+    ],
+    "title": "Payments to vendors",
+    "text": "\"Vendor settlements\" lists payments to vendors: to whom, how much, from which cash desk and at what rate, with the status \"Paid\", \"Not paid\" or \"Awaiting payment\". \"Add +\" adds a payment. Unpaid payments are the debt on the \"Balance\" page; once a payment is paid, the debt goes down. The \"Filter\" on \"Balance\" shows only vendors with or without debt.",
+    "page": "/payment-for-vendors"
+  },
+  {
+    "id": "erp:en:crm-payments",
+    "app": "erp",
+    "lang": "en",
+    "roles": [
+      "admin",
+      "accountant"
+    ],
+    "title": "CRM payments: approving receipts",
+    "text": "\"CRM payments\" lists the bills of CRM orders. When a customer has sent a receipt for a bank transfer, the bill's receipt status is \"Under review\". The accountant opens the receipt and clicks \"Approve payment\" – the bill becomes paid, and once all the order's bills are paid, the order becomes \"Paid\" in the CRM too. \"Decline\" – the bill becomes unpaid, the manager sees that in the CRM, and the customer can send a receipt again. After approving or declining, a bill isn't processed again.",
+    "page": "/payment-for-crm"
+  },
+  {
+    "id": "erp:en:bank-linking",
+    "app": "erp",
+    "lang": "en",
+    "roles": [
+      "admin",
+      "accountant"
+    ],
+    "title": "Order payments: the bank statement and linking",
+    "text": "\"Order payments\" lists payments from the Privatbank statement. \"Filter\" → \"Unlinked only\" shows what is left to sort out. Expand a payment and click \"Link an order manually\": the ERP suggests similar CRM bills by payer name, amount and date (with a match percentage). A linked bill becomes paid; once all the order's bills are paid and cover the total, the order becomes paid in the CRM too.",
+    "page": "/payment-for-orders"
+  },
+  {
+    "id": "erp:en:prices",
+    "app": "erp",
+    "lang": "en",
+    "roles": [
+      "admin",
+      "accountant"
+    ],
+    "title": "Prices and cost prices",
+    "text": "\"Prices\" shows the selling prices of bedding sets, components, options and products in each price list, and their cost price (materials, labour, packaging). A price is changed in the table and saved per row or all together; \"Show margin / markup\" shows how much each item earns. Prices are shared with the CRM: a new set price applies at once in the CRM calculator for the sources of that price list; items already added to an order keep their price.",
+    "page": "/newPrices"
+  },
+  {
+    "id": "erp:en:pricelists",
+    "app": "erp",
+    "lang": "en",
+    "roles": [
+      "admin",
+      "accountant"
+    ],
+    "title": "Price lists and order sources",
+    "text": "A price list is a separate set of prices for order sources (website, Instagram, marketplaces…). One list is the default (\"Standard list\"): if a source's price list has no price or the list is inactive, the CRM uses the default one. On the \"Sources\" page each source gets its price list; sources are shared with the CRM – a new, renamed or deleted source shows there at once. When deleting a source, the ERP warns how many CRM orders have it; those orders keep their source.",
+    "page": "/pricelist"
+  },
+  {
+    "id": "erp:en:templates",
+    "app": "erp",
+    "lang": "en",
+    "roles": [
+      "admin",
+      "cutter",
+      "sewer",
+      "packer"
+    ],
+    "title": "Bedding templates",
+    "text": "\"Bedding templates\" is the catalogue bedding sets are made of: sets, components, component types, set sizes, set and component options. The tabs at the top are the parts of the catalogue; on each you can add, change or delete a record. Template prices are set on the \"Prices\" page.",
+    "page": "/optionParts"
+  },
+  {
+    "id": "erp:en:crm-link",
+    "app": "erp",
+    "lang": "en",
+    "roles": [],
+    "title": "How the ERP is linked to the CRM",
+    "text": "The ERP and the CRM handle orders together: \"Go to CRM\" in the menu opens the CRM (it has its own login). CRM bills and orders show up in the ERP at once; payment approvals, production stages, prices, price lists and sources from the ERP show up in the CRM at once.",
+    "page": null
   }
 ];

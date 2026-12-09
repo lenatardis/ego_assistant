@@ -47,6 +47,21 @@ function failure(e: unknown): AiFailure {
   return new AiFailure('unavailable', e instanceof Error ? e.message : String(e));
 }
 
+/** Google's passing overload (503 unavailable, 504 deadline): worth one more try after a short pause. */
+const isPassing = (e: unknown) => e instanceof ApiError && [503, 504].includes(e.status);
+const RETRY_DELAY_MS = 1_500;
+
+/** Run a Gemini call; one retry when Google is briefly overloaded (seen a few times a day on the free tier). */
+async function withRetry<T>(call: () => Promise<T>): Promise<T> {
+  try {
+    return await call();
+  } catch (e) {
+    if (!isPassing(e)) throw e;
+    await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
+    return call();
+  }
+}
+
 const clients = new Map<string, GoogleGenAI>();
 
 export function geminiAi(env: Env, app: App): Ai | null {
@@ -61,7 +76,7 @@ export function geminiAi(env: Env, app: App): Ai | null {
   return {
     async generate({ contents, systemInstruction, declarations }) {
       try {
-        const response = await ai.models.generateContent({
+        const response = await withRetry(() => ai.models.generateContent({
           model: env.model,
           contents,
           config: {
@@ -70,7 +85,7 @@ export function geminiAi(env: Env, app: App): Ai | null {
             temperature: 0.2,
             maxOutputTokens: 1024,
           },
-        });
+        }));
         return {
           text: response.text ?? '',
           calls: (response.functionCalls ?? []).map((c) => ({ id: c.id, name: c.name ?? '', args: c.args ?? {} })),

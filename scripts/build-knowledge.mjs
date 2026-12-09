@@ -151,6 +151,26 @@ const ERP_PAGES = {
   '/vendorList': 'Баланс',
   '/payment-for-crm': 'CRM платежі',
 };
+/** Roles whose menu shows each page (the ERP's Navigation.jsx): a guide is searched only for them. */
+const WAREHOUSE = ['admin', 'storekeeper'];
+const STOCK = ['admin', 'storekeeper', 'cutter', 'sewer', 'packer'];
+const PRODUCTION = ['admin', 'cutter', 'sewer', 'packer'];
+const MONEY = ['admin', 'accountant'];
+const ERP_PAGE_ROLES = {
+  '/storage': STOCK,
+  '/storage-product': STOCK,
+  '/arrivalList': WAREHOUSE,
+  '/vendorManagement': WAREHOUSE,
+  '/optionParts': PRODUCTION,
+  '/newPrices': MONEY,
+  '/pricelist': MONEY,
+  '/sources': MONEY,
+  '/payment-for-orders': MONEY,
+  '/payment-for-vendors': MONEY,
+  '/vendorList': MONEY,
+  '/payment-for-crm': MONEY,
+};
+
 /** Paths that show the same guide as another one (no separate passage). */
 const ERP_SAME = ['/kitTemplates', '/componentTemplates', '/componentTypes', '/kitSizes', '/kitOptions', '/componentOptions'];
 
@@ -185,7 +205,8 @@ async function erpGuides() {
   for (const [path, name] of Object.entries(ERP_PAGES)) {
     const guide = getPageGuide(path, []);
     if (!guide) fail(`erp: no guide for ${path}`);
-    out.push(...guidePassages('erp', `guide${path.replace(/\//g, '-')}`, title(name), [guide.summary, ...guide.tips], path, [], en));
+    if (!ERP_PAGE_ROLES[path]) fail(`erp: no roles for ${path}`);
+    out.push(...guidePassages('erp', `guide${path.replace(/\//g, '-')}`, title(name), [guide.summary, ...guide.tips], path, ERP_PAGE_ROLES[path], en));
   }
   for (const path of ERP_SAME) {
     if (getPageGuide(path, []) !== getPageGuide('/optionParts', [])) fail(`erp: ${path} has its own guide now – add it to ERP_PAGES`);
