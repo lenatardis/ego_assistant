@@ -1,0 +1,45 @@
+# ego_assistant
+
+The AI assistant of the Ego ERP and CRM demos ([ERP](https://lenatardis.github.io/ego_ERP_local/), [CRM](https://lenatardis.github.io/ego_CRM_local/)): one Vercel Function that holds the Gemini keys. The apps stay static on GitHub Pages with their mock backend (MSW); the assistant's data lookups run **in the visitor's browser**, against the same mock API the app uses, so it answers from that visitor's own demo data. The function only passes messages between the browser and Gemini, and searches the help.
+
+```
+browser (ERP or CRM)                       this function                 Gemini
+1. question ── POST /api/chat ──────────▶  limits check
+                                           question + tools ───────────▶
+                                           ◀───── "call find_orders(…)"
+2. ◀── {type: tools, calls, state, token}
+3. runs find_orders against MSW
+4. ── POST {token, state, results} ─────▶  token + state check
+                                           tool results ───────────────▶
+                                           ◀──────────────── answer text
+5. ◀── {type: answer, text, links}
+```
+
+- **Help search** (`search_help`, run here): a knowledge base per app and language – how the apps work (`knowledge/<app>.<lang>.md`) plus the apps' own page guides and login hints – embedded with `gemini-embedding-2`, kept in Neon (`help_chunks`), ranked by cosine similarity.
+- **Round token** (`lib/token.ts`): a question counts once against the limits; at most 5 Gemini calls per question; the state the browser carries between rounds can't be changed (its hash is signed).
+- **Limits** (`lib/limits.ts`, Neon `assistant_requests`): per visitor and per address per hour (common to both apps), per app per Google day.
+- **Read only.** Tools are declared here per app and role, run in the app, validated, capped, and never return text people typed.
+
+## API
+
+`POST /api/chat`, JSON, from the demos' origin only.
+
+| Request | Body |
+|---|---|
+| new question | `{app: "crm" \| "erp", lang: "uk" \| "en", role, visitor, messages: [{role: "user" \| "assistant", text}]}` |
+| next round | `{app, lang, role, visitor, token, state, results: [{key, result}]}` – `state` and `token` exactly as received |
+
+Answers: `{type: "answer", text, links: [{page, label}]}` (the app builds a link from its page key) or `{type: "tools", calls: [{key, name, args}], state, token}`. Errors: `403` origin, `400` / `413` / `415` body, `404` off (no key), `409` expired or changed round, `429 {error: "limit", reason: "visitor" | "address" | "daily"}`, `503` busy (try again), `502` unavailable.
+
+## Work
+
+```bash
+npm install
+npm test                  # PGlite + a fake Gemini
+npm run typecheck
+npm run build:knowledge   # after editing knowledge/*.md or the apps' guides (needs ../ego_CRM_local, ../ego_ERP_local)
+npm run check:knowledge
+cp .env.example .env && npm run dev   # local function on :3100, real keys and database
+```
+
+Vercel: framework preset "Other", region `fra1`, environment variables as in `.env.example` (without `ASSISTANT_TEST_TOOL`). The tables are created on first use.
