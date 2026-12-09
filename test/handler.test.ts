@@ -73,7 +73,7 @@ describe('a question', () => {
     const res = await handle(post(ask('привіт')), deps(ai));
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ type: 'answer', text: 'Готово – так.', links: [] });
-    expect(ai.requests[0]!.declarations).toEqual(['search_help', 'test_lookup']);
+    expect(ai.requests[0]!.declarations).toEqual(['search_help', 'find_orders', 'get_order', 'kit_prices', 'stock', 'test_lookup']);
   });
 
   it('sends browser tools to the browser and goes on with their results; counted once', async () => {

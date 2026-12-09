@@ -159,7 +159,15 @@ export async function handle(request: Request, deps: Deps): Promise<Response> {
     }
 
     // Gemini calls per question, for setting the daily cap (Vercel logs; no visitor text).
-    console.log(JSON.stringify({ assistant: result.type, q: questionId, app: q.app, rounds: result.rounds }));
+    console.log(
+      JSON.stringify({
+        assistant: result.type,
+        q: questionId,
+        app: q.app,
+        rounds: result.rounds,
+        ...(result.type === 'tools' ? { calls: result.calls.map((c) => c.name) } : {}),
+      }),
+    );
     if (result.type === 'answer') return json({ type: 'answer', text: result.text, links: result.links });
     const token = makeToken(roundSecret, {
       q: questionId,

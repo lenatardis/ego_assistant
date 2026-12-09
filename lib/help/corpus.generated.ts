@@ -671,5 +671,437 @@ export const CORPUS: Passage[] = [
     "title": "The packer's role",
     "text": "Packs finished kits and stock items. Try: mark an item as packed and finish – the CRM order becomes \"Ready to ship\".",
     "page": null
+  },
+  {
+    "id": "crm:uk:order-flow",
+    "app": "crm",
+    "lang": "uk",
+    "roles": [],
+    "title": "Як іде замовлення від початку до кінця",
+    "text": "«Замовлення +» створює нове замовлення: клієнт, джерело, терміновість, коментар. На сторінці «Товари» до нього додають комплекти з калькулятора й товари зі складу – сума замовлення рахується з кошика. На сторінці «Статус» задають знижку, створюють рахунки й переводять статус оплати в «Очікує оплати»; клієнт за «Посиланням на замовлення» оплачує онлайн або надсилає квитанцію про переказ, менеджер її підтверджує. Коли всі рахунки оплачені й покривають суму, замовлення стає «Оплачено». На сторінці «Доставка» створюють ТТН Нової пошти.",
+    "page": "main"
+  },
+  {
+    "id": "crm:uk:order-list",
+    "app": "crm",
+    "lang": "uk",
+    "roles": [],
+    "title": "Список замовлень і вкладки",
+    "text": "Головна сторінка показує замовлення: «Мої замовлення» (де ви менеджер), «Всі замовлення», нещодавно переглянуті та обрані (значки поруч із вкладками). На картці замовлення видно клієнта, менеджера, кількість товарів (зі складу і комплектів у виробництво) і суму. Меню картки: «Редагувати замовлення», «Дублювати замовлення», «Добавити в обране», «Закріпити за мною», «Видалити замовлення». «Закріпити за мною» робить вас менеджером замовлення.",
+    "page": "main"
+  },
+  {
+    "id": "crm:uk:search",
+    "app": "crm",
+    "lang": "uk",
+    "roles": [],
+    "title": "Пошук замовлень",
+    "text": "Пошук на головній знаходить замовлення за номером, ім’ям чи телефоном клієнта, джерелом і коментарем, а також за тканиною комплекту чи товаром зі складу в кошику. Перемикачі під пошуком («Замовлення», «Тканини», «Склад») вибирають, де шукати. Мають збігтися всі слова запиту.",
+    "page": "main"
+  },
+  {
+    "id": "crm:uk:order-form",
+    "app": "crm",
+    "lang": "uk",
+    "roles": [],
+    "title": "Нове замовлення і дані клієнта",
+    "text": "На сторінці замовлення вводять клієнта (ім’я, прізвище, по батькові, телефон, нік і посилання на профіль), джерело замовлення, терміновість («Терміново») і коментар. Телефон – у форматі +380XXXXXXXXX. «Парсер» заповнює дані клієнта з уставленого тексту повідомлення. Джерело визначає, за яким прайслистом рахуються ціни товарів.",
+    "page": "order"
+  },
+  {
+    "id": "crm:uk:duplicate",
+    "app": "crm",
+    "lang": "uk",
+    "roles": [],
+    "title": "Дублювання замовлення",
+    "text": "«Дублювати замовлення» в меню картки створює нове замовлення для того самого клієнта з тим самим джерелом, коментарем, терміновістю, товарами й знижкою. Нове замовлення ще не оплачене і без рахунків; його менеджер – той, хто дублював.",
+    "page": "main"
+  },
+  {
+    "id": "crm:uk:suborders",
+    "app": "crm",
+    "lang": "uk",
+    "roles": [],
+    "title": "Підзамовлення",
+    "text": "Підзамовлення – додаткове замовлення того самого клієнта всередині головного, наприклад докупити товар. Кнопка «+» на картці замовлення («Додати підзамовлення») питає підтвердження й відкриває товари нового підзамовлення. У нього свої товари, рахунки й оплата, а доставка – спільна з головним замовленням. Видалення головного замовлення видаляє і його підзамовлення.",
+    "page": "main"
+  },
+  {
+    "id": "crm:uk:cart",
+    "app": "crm",
+    "lang": "uk",
+    "roles": [],
+    "title": "Товари замовлення",
+    "text": "На сторінці «Товари» – кошик замовлення. «Додати комплект» відкриває калькулятор комплекту, «Додати товар зі складу» – готову продукцію (обирають розмір і колір). Біля ціни товару видно, з якого прайслиста її взято. Сума кошика стає сумою замовлення. «Видалити комплект» / «Видалити товар» питають підтвердження; товар, що вже у виробництві, видалити не можна. Товар без ціни додати не можна.",
+    "page": "products"
+  },
+  {
+    "id": "crm:uk:calculator",
+    "app": "crm",
+    "lang": "uk",
+    "roles": [],
+    "title": "Калькулятор комплекту",
+    "text": "Калькулятор: оберіть тип тканини, розмір комплекту й варіацію – ціна рахується одразу; потім можна обрати опції (наприклад, подарункове пакування) і додати нові компоненти. «Обрахувати і Зберегти» зберігає комплект у «Товари». Комплект з нульовою ціною зберегти не можна; якщо для розміру немає комплекту з ціною – оберіть інший розмір або тип тканини. Тканину із нульовим залишком додати не можна.",
+    "page": "calculator"
+  },
+  {
+    "id": "crm:uk:split",
+    "app": "crm",
+    "lang": "uk",
+    "roles": [],
+    "title": "Розформування комплекту і компоненти",
+    "text": "«Розформувати комплект» розбиває комплект на окремі компоненти: тоді кожен компонент рахується окремо, і ціна зазвичай зростає – рахунки, які вже є, може знадобитися оновити на «Статус». Компонент комплекту за шаблоном можна видалити тільки після розформування. Компоненти й опції без ціни у прайслисті обрати не можна. Комплект, який уже у виробництві, змінити не можна.",
+    "page": "calculator"
+  },
+  {
+    "id": "crm:uk:prices",
+    "app": "crm",
+    "lang": "uk",
+    "roles": [],
+    "title": "Ціни, джерела й прайслисти",
+    "text": "Ціна комплекту чи товару залежить від джерела замовлення: у кожного джерела свій прайслист, їх задають в ERP (сторінки «Джерела», «Прайслисти», «Ціни»). Якщо в прайслисті джерела немає ціни, береться стандартний список цін. Зміна ціни в ERP одразу діє в калькуляторі CRM. Товари, що вже в кошику, зберігають ціну, з якою їх додали.",
+    "page": "calculator"
+  },
+  {
+    "id": "crm:uk:discount",
+    "app": "crm",
+    "lang": "uk",
+    "roles": [],
+    "title": "Знижка",
+    "text": "Знижку задають на сторінці «Статус» (і на «Товари») – у гривнях або у відсотках. Сума до сплати = сума замовлення мінус знижка. Знижка має бути меншою за суму замовлення; поки в замовленні немає товарів, знижку додати не можна. Після зміни знижки перевірте суми рахунків.",
+    "page": "status"
+  },
+  {
+    "id": "crm:uk:payment-status",
+    "app": "crm",
+    "lang": "uk",
+    "roles": [],
+    "title": "Статус оплати",
+    "text": "Статус оплати обирають на сторінці «Статус»: «В обробці», «Очікує оплати», «Не оплачено». «Очікує оплати» можна обрати, коли в клієнта є ім’я, прізвище й телефон і в замовленні є товари. Поки статус «Очікує оплати» або «Оплачено», дані клієнта, товари й рахунки не редагуються – щоб змінити, поверніть «В обробці». «Оплачено» вручну не обирають: замовлення стає оплаченим саме, коли всі його рахунки оплачені й покривають суму до сплати.",
+    "page": "status"
+  },
+  {
+    "id": "crm:uk:bills",
+    "app": "crm",
+    "lang": "uk",
+    "roles": [],
+    "title": "Рахунки",
+    "text": "«Новий рахунок» на сторінці «Статус» додають, коли статус оплати «В обробці» і в замовленні є товари. Рахунків може бути не більше двох. Перший – «Вся сума» або «Передоплата»; другий – «Дооплата» на решту суми. Тип оплати рахунку: «Онлайн», «Р/Р» (переказ за реквізитами) або «Наложений платіж» (тоді перший рахунок – на всю суму). При методі «Вся сума» другий рахунок не потрібен. Оплачений рахунок не редагується і не видаляється.",
+    "page": "status"
+  },
+  {
+    "id": "crm:uk:bills-mismatch",
+    "app": "crm",
+    "lang": "uk",
+    "roles": [],
+    "title": "Коли суми рахунків не збігаються із замовленням",
+    "text": "Рахунок зберігає суму, яку мав при створенні. Якщо потім змінились товари чи знижка, сторінка «Статус» показує попередження над списком рахунків, а де нова сума зрозуміла – кнопку «Оновити рахунок №N». Рахунок на решту суми бере зміну на себе, передоплата лишається як домовлено, оплачені рахунки не змінюються. Оновити рахунок можна, коли статус оплати «В обробці».",
+    "page": "status"
+  },
+  {
+    "id": "crm:uk:customer-link",
+    "app": "crm",
+    "lang": "uk",
+    "roles": [],
+    "title": "Посилання для клієнта, оплата і квитанція",
+    "text": "«Посилання на замовлення» на сторінці «Статус» копіює сторінку замовлення для клієнта. Там клієнт бачить товари, суму й рахунки; рахунок «Онлайн» оплачує карткою, за рахунком «Р/Р» – бачить реквізити й надсилає квитанцію про переказ (щоб побачити дані доставки, вводить 4 останні цифри телефону). «Скопіювати все» копіює короткий опис замовлення для месенджера.",
+    "page": "status"
+  },
+  {
+    "id": "crm:uk:receipt-approval",
+    "app": "crm",
+    "lang": "uk",
+    "roles": [],
+    "title": "Підтвердження квитанції клієнта",
+    "text": "Квитанція, яку надіслав клієнт, з’являється в його рахунку на сторінці «Статус» з кнопками «Підтвердити оплату» і «Відхилити». Підтвердження робить рахунок оплаченим, а замовлення – «Оплачено», коли всі рахунки оплачені. Відхилений рахунок стає «Не оплачено», і клієнт може надіслати квитанцію знову. Ці ж рахунки бачить бухгалтер в ERP («CRM платежі») і теж може їх підтвердити.",
+    "page": "status"
+  },
+  {
+    "id": "crm:uk:erp-payments",
+    "app": "crm",
+    "lang": "uk",
+    "roles": [],
+    "title": "Що з оплатою бачить ERP",
+    "text": "Рахунки CRM одразу видно в ERP. Бухгалтер підтверджує або відхиляє квитанції на сторінці «CRM платежі», а платіж з банківської виписки прив’язує до рахунку на сторінці «Оплата замовлень» – рахунок стає оплаченим, і в CRM замовлення стає «Оплачено», коли оплачені всі рахунки.",
+    "page": "status"
+  },
+  {
+    "id": "crm:uk:production",
+    "app": "crm",
+    "lang": "uk",
+    "roles": [],
+    "title": "Виробництво",
+    "text": "Комплекти шиють у виробництві ERP: закрійник, швачка, пакувальник проходять етапи. На сторінці «Товари» в комплекті видно «ID на виробництві» і етап: «Очікує крійки», «На крійці», «Очікує пошиття», «На пошитті», «Очікує пакування», «На пакуванні», «Готово до відправки». Поки комплект шиють, замовлення «У виробництві»; коли всі його товари готові, замовлення стає «Готово до відправки». Комплект у виробництві не змінюють і не видаляють.",
+    "page": "products"
+  },
+  {
+    "id": "crm:uk:locked",
+    "app": "crm",
+    "lang": "uk",
+    "roles": [],
+    "title": "Чому замовлення не можна змінити",
+    "text": "Дані клієнта, товари й рахунки заблоковані, поки статус оплати «Очікує оплати» – поверніть «В обробці» на сторінці «Статус». Оплачене замовлення не редагується зовсім: «Замовлення оплачено і не підлягає редагуванню»; так само замовлення в процесі виготовлення, готове до відправки чи доставлене. Комплект у виробництві змінити не можна, а доставку доставленого замовлення – теж. Коментар до замовлення можна змінити завжди.",
+    "page": "status"
+  },
+  {
+    "id": "crm:uk:delete-order",
+    "app": "crm",
+    "lang": "uk",
+    "roles": [],
+    "title": "Чому замовлення не можна видалити",
+    "text": "«Видалити замовлення» питає підтвердження. Замовлення не можна видалити, якщо по ньому (або по його підзамовленню) вже є оплачений рахунок або воно у виробництві: «Замовлення не можна видалити: по ньому вже є оплата або воно у виробництві». Неоплачене замовлення без виробництва видаляється разом із підзамовленнями, рахунками й доставкою.",
+    "page": "main"
+  },
+  {
+    "id": "crm:uk:delivery",
+    "app": "crm",
+    "lang": "uk",
+    "roles": [],
+    "title": "Доставка Новою поштою і ТТН",
+    "text": "На сторінці «Доставка» вводять отримувача, місто, відділення, вагу, хто оплачує доставку, оголошену вартість і зворотну доставку (наложений платіж). Спершу вводять номер відділення, потім вагу – вона не може перевищувати максимальну вагу відділення. Оголошена вартість має бути більшою за 0, тож потрібні товари. «Створити ТТН» створює накладну; змінені потім поля потрапляють у неї після «Оновити ТТН». Поля зберігаються самі.",
+    "page": "delivery"
+  },
+  {
+    "id": "crm:uk:print-waybill",
+    "app": "crm",
+    "lang": "uk",
+    "roles": [],
+    "title": "Друк ТТН",
+    "text": "«Роздрукувати ТТН» – на сторінці «Статус», коли ТТН уже створена на сторінці «Доставка». Без ТТН кнопка підкаже спершу її створити. Доставку доставленого замовлення змінити не можна, а номер ТТН можна скопіювати.",
+    "page": "status"
+  },
+  {
+    "id": "crm:uk:stock",
+    "app": "crm",
+    "lang": "uk",
+    "roles": [],
+    "title": "Склад: тканини і продукція",
+    "text": "«Тканини» показують тканини з фото, типом і залишком у метрах, «Продукція» – готові товари (подушки, ковдри, наматрацники) з розмірами, кольорами й залишками. Кнопка з оком показує лише те, що є в наявності. Посилання на картку тканини чи товару можна скопіювати й надіслати клієнту. Залишки ведуть в ERP.",
+    "page": "storage"
+  },
+  {
+    "id": "crm:uk:erp-link",
+    "app": "crm",
+    "lang": "uk",
+    "roles": [],
+    "title": "Зв’язок CRM з ERP",
+    "text": "«Перейти в ERP» у меню відкриває ERP – там окремий вхід. З ERP у CRM приходять ціни, прайслисти й джерела замовлень, етапи виробництва і підтвердження оплат; рахунки й замовлення CRM одразу видно в ERP.",
+    "page": "main"
+  },
+  {
+    "id": "crm:en:order-flow",
+    "app": "crm",
+    "lang": "en",
+    "roles": [],
+    "title": "How an order goes from start to finish",
+    "text": "\"Order +\" creates a new order: customer, source, urgency, comment. On the Products page you add bedding sets from the calculator and stock items – the order total is the sum of the cart. On the Status page you set a discount, create bills and switch the payment status to \"Awaiting payment\"; with the \"Order link\" the customer pays online or sends a receipt for a bank transfer, and the manager confirms it. Once all bills are paid and cover the total, the order becomes \"Paid\". On the Delivery page you create a Nova Poshta waybill.",
+    "page": "main"
+  },
+  {
+    "id": "crm:en:order-list",
+    "app": "crm",
+    "lang": "en",
+    "roles": [],
+    "title": "The order list and its tabs",
+    "text": "The start page lists orders: \"My orders\" (where you are the manager), \"All orders\", recently viewed and favourites (the icons next to the tabs). An order card shows the customer, the manager, the number of items (stock items and sets for production) and the total. The card menu: \"Edit order\", \"Duplicate order\", \"Add to favourites\", \"Assign to me\", \"Delete order\". \"Assign to me\" makes you the order's manager.",
+    "page": "main"
+  },
+  {
+    "id": "crm:en:search",
+    "app": "crm",
+    "lang": "en",
+    "roles": [],
+    "title": "Searching orders",
+    "text": "The search on the start page finds orders by number, customer name or phone, source and comment, and by a set's fabric or a stock item in the cart. The switches under the search (\"Order\", \"Fabrics\", \"Warehouse\") choose where to look. All words of the query must match.",
+    "page": "main"
+  },
+  {
+    "id": "crm:en:order-form",
+    "app": "crm",
+    "lang": "en",
+    "roles": [],
+    "title": "A new order and the customer's details",
+    "text": "On the order page you enter the customer (first name, last name, patronymic, phone, nickname and profile link), the order source, urgency (\"Urgent\") and a comment. The phone is in the format +380XXXXXXXXX. The \"Parser\" fills in the customer's details from pasted message text. The source decides which price list prices the order's items.",
+    "page": "order"
+  },
+  {
+    "id": "crm:en:duplicate",
+    "app": "crm",
+    "lang": "en",
+    "roles": [],
+    "title": "Duplicating an order",
+    "text": "\"Duplicate order\" in the card menu creates a new order for the same customer with the same source, comment, urgency, items and discount. The new order is not paid and has no bills; its manager is whoever duplicated it.",
+    "page": "main"
+  },
+  {
+    "id": "crm:en:suborders",
+    "app": "crm",
+    "lang": "en",
+    "roles": [],
+    "title": "Suborders",
+    "text": "A suborder is an extra order of the same customer inside the main one, e.g. to buy one more item. The \"+\" button on an order card (\"Add suborder\") asks for confirmation and opens the new suborder's products. It has its own items, bills and payment, while delivery is shared with the main order. Deleting the main order deletes its suborders too.",
+    "page": "main"
+  },
+  {
+    "id": "crm:en:cart",
+    "app": "crm",
+    "lang": "en",
+    "roles": [],
+    "title": "The order's products",
+    "text": "The Products page is the order's cart. \"Add a bedding set\" opens the bedding set calculator, \"Add a stock item\" the ready products (you choose size and colour). Next to an item's price you see which price list it came from. The cart total becomes the order total. \"Delete set\" / \"Delete item\" ask for confirmation; an item already in production can't be deleted. An item without a price can't be added.",
+    "page": "products"
+  },
+  {
+    "id": "crm:en:calculator",
+    "app": "crm",
+    "lang": "en",
+    "roles": [],
+    "title": "The bedding set calculator",
+    "text": "The calculator: choose the fabric type, the set size and a variant – the price is calculated at once; then you can choose options (e.g. gift packaging) and add new components. \"Calculate and save\" saves the set to Products. A set with a zero price can't be saved; if a size has no set with a price, choose another size or fabric type. A fabric with nothing left in stock can't be added.",
+    "page": "calculator"
+  },
+  {
+    "id": "crm:en:split",
+    "app": "crm",
+    "lang": "en",
+    "roles": [],
+    "title": "Splitting a set and its components",
+    "text": "\"Split the set\" breaks a set into separate components: each component is then priced on its own, and the price usually goes up – existing bills may need updating on the Status page. A component of a template set can be deleted only after splitting. Components and options without a price in the price list can't be chosen. A set already in production can't be changed.",
+    "page": "calculator"
+  },
+  {
+    "id": "crm:en:prices",
+    "app": "crm",
+    "lang": "en",
+    "roles": [],
+    "title": "Prices, sources and price lists",
+    "text": "The price of a set or item depends on the order source: each source has its own price list, set in the ERP (the Sources, Price lists and Prices pages). If the source's price list has no price, the standard price list is used. A price changed in the ERP applies in the CRM calculator at once. Items already in the cart keep the price they were added with.",
+    "page": "calculator"
+  },
+  {
+    "id": "crm:en:discount",
+    "app": "crm",
+    "lang": "en",
+    "roles": [],
+    "title": "Discount",
+    "text": "A discount is set on the Status page (and on Products) – in UAH or in percent. The amount to pay = the order total minus the discount. The discount must be less than the order total; while the order has no items, a discount can't be added. After changing the discount, check the bill amounts.",
+    "page": "status"
+  },
+  {
+    "id": "crm:en:payment-status",
+    "app": "crm",
+    "lang": "en",
+    "roles": [],
+    "title": "Payment status",
+    "text": "The payment status is chosen on the Status page: \"Processing\", \"Awaiting payment\", \"Not paid\". \"Awaiting payment\" can be chosen when the customer has a first name, last name and phone and the order has items. While the status is \"Awaiting payment\" or \"Paid\", the customer's details, items and bills can't be edited – switch back to \"Processing\" to change them. \"Paid\" isn't chosen by hand: the order becomes paid by itself when all its bills are paid and cover the amount to pay.",
+    "page": "status"
+  },
+  {
+    "id": "crm:en:bills",
+    "app": "crm",
+    "lang": "en",
+    "roles": [],
+    "title": "Bills",
+    "text": "A \"New bill\" can be added on the Status page while the payment status is \"Processing\" and the order has items. An order has at most two bills. The first is \"Full amount\" or \"Prepayment\"; the second is the \"Remaining payment\" for the rest. A bill's payment type: \"Online\", \"Bank transfer\" (by bank details) or \"Cash on delivery\" (then the first bill is for the full amount). With \"Full amount\" no second bill is needed. A paid bill can't be edited or deleted.",
+    "page": "status"
+  },
+  {
+    "id": "crm:en:bills-mismatch",
+    "app": "crm",
+    "lang": "en",
+    "roles": [],
+    "title": "When bill amounts no longer match the order",
+    "text": "A bill keeps the amount it had when it was set up. If the items or the discount change later, the Status page shows a warning above the bills and, where the new amount is clear, an \"Update bill #N\" button. The bill for the rest takes the change, a prepayment stays as agreed, paid bills aren't changed. A bill can be updated while the payment status is \"Processing\".",
+    "page": "status"
+  },
+  {
+    "id": "crm:en:customer-link",
+    "app": "crm",
+    "lang": "en",
+    "roles": [],
+    "title": "The customer's link, payment and receipt",
+    "text": "\"Order link\" on the Status page copies the customer's page of the order. There the customer sees the items, the total and the bills; an \"Online\" bill is paid by card, for a \"Bank transfer\" bill the customer sees the bank details and sends a receipt for the transfer (to see the delivery details, they enter the last 4 digits of their phone). \"Copy all\" copies a short summary of the order for a messenger.",
+    "page": "status"
+  },
+  {
+    "id": "crm:en:receipt-approval",
+    "app": "crm",
+    "lang": "en",
+    "roles": [],
+    "title": "Confirming a customer's receipt",
+    "text": "A receipt the customer sent appears on their bill on the Status page with \"Confirm payment\" and \"Decline\". Confirming makes the bill paid, and the order \"Paid\" once all its bills are paid. A declined bill becomes \"Not paid\", and the customer can send a receipt again. The accountant sees the same bills in the ERP (\"CRM payments\") and can confirm them too.",
+    "page": "status"
+  },
+  {
+    "id": "crm:en:erp-payments",
+    "app": "crm",
+    "lang": "en",
+    "roles": [],
+    "title": "What the ERP sees of payments",
+    "text": "CRM bills show up in the ERP at once. The accountant confirms or declines receipts on the \"CRM payments\" page and links a payment from the bank statement to a bill on the \"Order payments\" page – the bill becomes paid, and in the CRM the order becomes \"Paid\" once all its bills are paid.",
+    "page": "status"
+  },
+  {
+    "id": "crm:en:production",
+    "app": "crm",
+    "lang": "en",
+    "roles": [],
+    "title": "Production",
+    "text": "Bedding sets are sewn in the ERP's production: the cutter, the seamstress and the packer go through the stages. On the Products page a set shows its \"Production ID\" and stage: \"Awaiting cutting\", \"Cutting\", \"Awaiting sewing\", \"Sewing\", \"Awaiting packaging\", \"Packaging\", \"Ready to ship\". While a set is being made, the order is \"In production\"; when all its items are ready, the order becomes \"Ready to ship\". A set in production can't be changed or deleted.",
+    "page": "products"
+  },
+  {
+    "id": "crm:en:locked",
+    "app": "crm",
+    "lang": "en",
+    "roles": [],
+    "title": "Why an order can't be edited",
+    "text": "The customer's details, items and bills are locked while the payment status is \"Awaiting payment\" – switch back to \"Processing\" on the Status page. A paid order can't be edited at all: \"The order is paid and can no longer be edited\"; the same goes for an order in production, ready to ship or delivered. A set in production can't be changed, nor can a delivered order's delivery. The order comment can always be changed.",
+    "page": "status"
+  },
+  {
+    "id": "crm:en:delete-order",
+    "app": "crm",
+    "lang": "en",
+    "roles": [],
+    "title": "Why an order can't be deleted",
+    "text": "\"Delete order\" asks for confirmation. An order can't be deleted if it (or one of its suborders) already has a paid bill or is in production: \"The order can't be deleted: it already has a payment or is in production\". An unpaid order without production is deleted together with its suborders, bills and delivery.",
+    "page": "main"
+  },
+  {
+    "id": "crm:en:delivery",
+    "app": "crm",
+    "lang": "en",
+    "roles": [],
+    "title": "Nova Poshta delivery and the waybill",
+    "text": "On the Delivery page you enter the recipient, city, branch, weight, who pays for delivery, the declared value and cash on delivery. Enter the branch number first, then the weight – it can't exceed the branch's maximum weight. The declared value must be above 0, so the order needs items. \"Create waybill\" creates the waybill; fields changed afterwards get onto it with \"Update waybill\". The fields save by themselves.",
+    "page": "delivery"
+  },
+  {
+    "id": "crm:en:print-waybill",
+    "app": "crm",
+    "lang": "en",
+    "roles": [],
+    "title": "Printing the waybill",
+    "text": "\"Print waybill\" is on the Status page, once the waybill has been created on the Delivery page. Without a waybill the button says to create it first. A delivered order's delivery can't be changed, but its waybill number can be copied.",
+    "page": "status"
+  },
+  {
+    "id": "crm:en:stock",
+    "app": "crm",
+    "lang": "en",
+    "roles": [],
+    "title": "Stock: fabrics and products",
+    "text": "\"Fabrics\" shows the fabrics with photos, type and metres left, \"Stock items\" the ready products (pillows, blankets, mattress protectors) with sizes, colours and quantities. The eye button shows only what is in stock. A link to a fabric's or item's card can be copied and sent to a customer. Stock is kept in the ERP.",
+    "page": "storage"
+  },
+  {
+    "id": "crm:en:erp-link",
+    "app": "crm",
+    "lang": "en",
+    "roles": [],
+    "title": "How the CRM is linked to the ERP",
+    "text": "\"Go to ERP\" in the menu opens the ERP – it has its own login. From the ERP the CRM gets prices, price lists and order sources, production stages and payment confirmations; CRM bills and orders show up in the ERP at once.",
+    "page": "main"
   }
 ];
