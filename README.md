@@ -15,9 +15,15 @@ browser (ERP or CRM)                       this function                 Gemini
 5. ◀── {type: answer, text, links}
 ```
 
-- **Help search** (`search_help`, run here): a knowledge base per app and language – how the apps work (`knowledge/<app>.<lang>.md`) plus the apps' own page guides and login hints – embedded with `gemini-embedding-2`, kept in Neon (`help_chunks`), ranked by cosine similarity.
+Live at `https://egoassistant.vercel.app/api/chat` (Vercel, Frankfurt), used by both demos on GitHub Pages.
+
+- **Tools** (declared in `lib/tools.ts`, run by the apps – `src/assistant/crmTools.js`, `src/assistant/erpTools.js`):
+  - CRM (manager): `find_orders`, `get_order`, `kit_prices`, `stock`.
+  - ERP, by role – the same pages the role's menu shows: `crm_bills`, `bank_payments`, `prices` (admin, accountant); `vendors` (admin, accountant, storekeeper); `arrivals` (admin, storekeeper); `stock` (admin, storekeeper, cutter, seamstress, packer); `production` (admin and the three production roles). Gemini only gets the role's tools, and the app refuses any other.
+  - Results are ready-made lines in the visitor's language with the pages' own labels; catalog words match in Ukrainian and English.
+- **Help search** (`search_help`, run here): a knowledge base per app and language – how the apps work (`knowledge/<app>.<lang>.md`) plus the apps' own page guides and login hints – embedded with `gemini-embedding-2`, kept in Neon (`help_chunks`), ranked by cosine similarity (`MIN_SCORE` 0.60). ERP passages carry roles: each role searches only its own (152 passages in all).
 - **Round token** (`lib/token.ts`): a question counts once against the limits; at most 5 Gemini calls per question; the state the browser carries between rounds can't be changed (its hash is signed).
-- **Limits** (`lib/limits.ts`, Neon `assistant_requests`): per visitor and per address per hour (common to both apps), per app per Google day.
+- **Limits** (`lib/limits.ts`, Neon `assistant_requests`): 10 questions per visitor and 30 per address per hour (common to both apps), 100 per app per Google day (free tier: 500 Gemini requests a day per project ÷ up to 5 calls per question). Each app has its own Google project and key. A Gemini 503 / 504 is retried once after 1.5 s.
 - **Read only.** Tools are declared here per app and role, run in the app, validated, capped, and never return text people typed.
 
 ## API
@@ -42,4 +48,6 @@ npm run check:knowledge
 cp .env.example .env && npm run dev   # local function on :3100, real keys and database
 ```
 
-Vercel: framework preset "Other", region `fra1`, environment variables as in `.env.example` (without `ASSISTANT_TEST_TOOL`). The tables are created on first use.
+Vercel: framework preset "Other", region `fra1` (`vercel.json`), environment variables as in `.env.example` (without `ASSISTANT_TEST_TOOL`); every push to `main` deploys. The tables are created on first use. The apps get the address at build time (`REACT_APP_ASSISTANT_URL` / `VITE_ASSISTANT_URL` in their `deploy.yml`; locally `.env.local`).
+
+After editing a knowledge file or an app's page guides: `npm run build:knowledge`, commit `lib/help/corpus.generated.ts`, push – the first help question after the deploy embeds only the changed passages.
