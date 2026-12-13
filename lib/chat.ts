@@ -66,12 +66,29 @@ export const responsesTurn = (pending: PendingCall[]): Content => ({
   ),
 });
 
+/**
+ * The language of the visitor's latest question: Cyrillic letters → uk, else Latin letters → en, else the UI's.
+ * The model, given Ukrainian tool results, kept answering English questions in Ukrainian, so it is told the language.
+ */
+export function questionLanguage(contents: Content[], uiLang: string): string {
+  for (let i = contents.length - 1; i >= 0; i--) {
+    const turn = contents[i]!;
+    if (turn.role !== 'user') continue;
+    const text = (turn.parts ?? []).map((p) => p.text ?? '').join(' ');
+    if (!text.trim()) continue; // a tool-results turn
+    if (/[а-яіїєґ]/i.test(text)) return 'uk';
+    if (/[a-z]/i.test(text)) return 'en';
+    return uiLang;
+  }
+  return uiLang;
+}
+
 /** Ask Gemini until it answers, needs the browser, or runs out of rounds. */
 export async function runLoop(ctx: Ctx, start: { contents: Content[]; links: Link[]; rounds: number }): Promise<LoopResult> {
   const { app, lang, role } = ctx.q;
   const contents = [...start.contents];
   const links = [...start.links];
-  const systemInstruction = systemPrompt(app, lang, role);
+  const systemInstruction = systemPrompt(app, lang, role, questionLanguage(contents, lang));
   const declarations = declarationsFor(app, role, ctx.env);
   const allowed = browserToolNames(app, role, ctx.env);
 
