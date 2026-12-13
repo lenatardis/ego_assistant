@@ -107,14 +107,14 @@ function guidePassages(app, id, title, texts, page, roles, en) {
 }
 
 const CRM_PAGES = {
-  main: { uk: 'Сторінка «Замовлення»', en: 'The Orders page' },
+  main: { uk: 'Сторінка "Замовлення"', en: 'The Orders page' },
   order: { uk: 'Сторінка замовлення (дані клієнта)', en: 'The order page (customer details)' },
-  products: { uk: 'Сторінка «Товари» замовлення', en: "The order's Products page" },
+  products: { uk: 'Сторінка "Товари" замовлення', en: "The order's Products page" },
   calculator: { uk: 'Калькулятор комплекту', en: 'The kit calculator' },
-  delivery: { uk: 'Сторінка «Доставка»', en: 'The Delivery page' },
-  status: { uk: 'Сторінка «Статус» замовлення', en: "The order's Status page" },
-  fabrics: { uk: 'Сторінка «Тканини»', en: 'The Fabrics page' },
-  storage: { uk: 'Сторінка «Продукція»', en: 'The Products (stock) page' },
+  delivery: { uk: 'Сторінка "Доставка"', en: 'The Delivery page' },
+  status: { uk: 'Сторінка "Статус" замовлення', en: "The order's Status page" },
+  fabrics: { uk: 'Сторінка "Тканини"', en: 'The Fabrics page' },
+  storage: { uk: 'Сторінка "Продукція"', en: 'The Products (stock) page' },
 };
 
 async function crmGuides() {
@@ -141,6 +141,8 @@ const ERP_PAGES = {
   '/storage': 'Тканини',
   '/storage-product': 'Готова продукція',
   '/arrivalList': 'Надходження',
+  '/incomingArrivalFabric': 'Внесення надходження тканини',
+  '/incomingArrivalProduct': 'Внесення надходження товарів',
   '/vendorManagement': 'Постачальники',
   '/optionParts': 'Шаблони постільної білизни',
   '/newPrices': 'Ціни',
@@ -160,6 +162,8 @@ const ERP_PAGE_ROLES = {
   '/storage': STOCK,
   '/storage-product': STOCK,
   '/arrivalList': WAREHOUSE,
+  '/incomingArrivalFabric': WAREHOUSE,
+  '/incomingArrivalProduct': WAREHOUSE,
   '/vendorManagement': WAREHOUSE,
   '/optionParts': PRODUCTION,
   '/newPrices': MONEY,
@@ -199,7 +203,7 @@ async function erpGuides() {
   const { getPageGuide } = await importApp(join(dir, 'Common', 'PageGuide', 'pageGuides.js'));
   const title = (uk) => {
     if (!en[uk]) fail(`erp: no English for page title "${uk}"`);
-    return { uk: `Сторінка «${uk}»`, en: `The ${en[uk]} page` };
+    return { uk: `Сторінка "${uk}"`, en: `The ${en[uk]} page` };
   };
   const out = [];
   for (const [path, name] of Object.entries(ERP_PAGES)) {

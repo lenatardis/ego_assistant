@@ -26,3 +26,10 @@ describe('reply language', () => {
     expect(systemPrompt('crm', 'uk', 'manager')).not.toContain('translate them');
   });
 });
+
+describe('tidy', () => {
+  it('turns «» into straight quotes', async () => {
+    const { tidy } = await import('../lib/prompt.js');
+    expect(tidy('На сторінці «Статус» — готово')).toBe('На сторінці "Статус" – готово');
+  });
+});

@@ -159,7 +159,7 @@ describe('a question', () => {
       },
     ]);
     const res = await (await handle(post(ask('?', { app: 'erp', role: 'accountant' })), deps(ai))).json();
-    expect(res.links[0]).toEqual({ page: '/payment-for-crm', label: 'Сторінка «CRM платежі»' });
+    expect(res.links[0]).toEqual({ page: '/payment-for-crm', label: 'Сторінка "CRM платежі"' });
     expect(passages.length).toBeGreaterThan(0);
     expect(passages.map((p) => p.title)).not.toContain('Роль закрійника');
     expect(ai.embedded).toBeGreaterThan(0);
